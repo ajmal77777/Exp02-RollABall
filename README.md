@@ -1,32 +1,80 @@
 # Exp02-RollABall
+## AIM :
+ To Roll a Ball using C# program in unity .
+## ALGORITHM 
+## Step 1 :
+Open Unity and create a New Project.
 
-## Aim:
-### To develop a 3D application to roll a ball in unity
+## Step 2 :
+In the Hierarchy, right-click and select 3D Object > Plane, select 3D Object > Sphere (this will be your rolling ball).
 
-## Algorithm:
-### Step1: File -> Scene -> Select the scene -> Save as-> New folder(Scenes)-> File name (MiniGame)
+## Step 3 :
+Add a Rigidbody component to the ball:
+Select Player in the Hierarchy and In the Inspector, click Add Component > Search for Rigidbody > Add it.
 
-### Step2: Heirarchy -> 3D Object-> Plane 
-### [ Right side-> Inspector-> Change the name of plane (Name: Ground) ,Transform -> Reset ,Edit -> FrameSelected ]
+## Step 4 :
+Assets -> Create -> # Script 
 
-### Step3: Scale the ground by giving the scaling value as x=4 y=1 z=4
+## Step 5 :
+Create a folder name Coding and create a C# file to add the coding in it.
 
-### Step 4: Heirarchy -> 3D Object-> Sphere [ Right side-> Inspector-> Change the name of plane (Name: Player)
-### Transform -> Reset , Edit -> FrameSelected, Transform -> Position -> y=0.5]
+## Step 6 :
+To attach the C# script to a selected object, click on the script file and drag it onto the desired object in the Hierarchy window, then run the application.
 
-### Step5: Hierarchy -> DirectionalLight [ Inspector -> Change the color to white (255,255,255)]
+## Step 7 :
+Play the Game – Control the ball using Arrow Keys or WASD.
 
-### Step 6: Create a folder in project and name as Materials [Material folder -> Create -> Material (Name: Background)
-### Inspector ->Surface Inputs ->BaseMAp (Choose the color) Metallic map-> 0, Smoothness -> 0.25, Drag the Background to the plane and release the mouse
-### Material folder -> Create -> Material (Name: Sphere) Inspector ->Surface Inputs ->BaseMAp (Choose the color) Metallic map-> 0,Smoothness -> 0.75,Drag the Sphere material to the ball and release the mouse
+## Step 8 :
+Stop
 
- ### Step7: Hierarchy -> Player-> Inspector ->Add component-> Rigidbody
+## PROGRAM :
 
-### Step8: Create a new script -> Create a folder in project (Name: Scripts) Hierarchy -> Player -> Inspector-> AddComponent-> NewScripts-> PlayerController( Click create and Add), Copy the PlayerController and drag to Script folder, Double click the PlayerController file and type the coding
+~~~c#
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
 
-## Program:
+public class NewMonoBehaviour : MonoBehaviour
+{
+    public float xForce = 5.0f;
+    public float zForce = 5.0f;
+    public float yForce = 100.0f;
+    // Start is called before the first frame update
+    void Start()
+    {     
+    }
+    // Update is called once per frame
+    void Update()
+    {
+        float x = 0.0f, y = 0.0f, z = 0.0f;
+        if (Input.GetKey(KeyCode.A))
+        {
+            x = x - xForce;
+        }
+        if (Input.GetKey(KeyCode.D))
+        {
+            x = x + xForce;
+        }
+        if (Input.GetKey(KeyCode.W))
+        {
+            z = z - zForce;
+        }
+        if (Input.GetKey(KeyCode.X))
+        {
+            z = z + zForce;
+        }
+        if (Input.GetKeyDown(KeyCode.Space))
+        {
+            y = yForce;
+        }
+        GetComponent<Rigidbody>().AddForce(x,y,z);
+    }
+}
+~~~
+
+## OUTPUT :
+<img width="1261" height="727" alt="image" src="https://github.com/user-attachments/assets/70702fc7-2e5b-4ca8-ac19-04451b4d18b5" />
 
 
-## Output:
-
-## Result:
+## Result
+Thus the experiment was successful. The ball moved as expected using Rigidbody physics and force-based movement.
